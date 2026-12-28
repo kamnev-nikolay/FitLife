@@ -9,7 +9,6 @@ from re import fullmatch
 import constants as c
 
 while True:
-
     user_name = (
         input(
             "Добро пожаловать в FitLife! Давайте заполним анкету:\n"
@@ -30,12 +29,10 @@ while True:
 print(f"Здравствуй, {user_name}! Продолжи заполнение анкеты.")
 
 while True:
-
     age = input("Сколько вам полных лет? -> ").strip()
     if not fullmatch(r"[1-9][0-9]*", age):
         print(
-            "Ошибка, возраст должен быть"
-            "целым числом больше нуля (например 27)!",
+            "Ошибка, возраст должен быть" "целым числом больше нуля (например 27)!",
             "Попробуйте ввести возраст заново!",
             sep="\n",
         )
@@ -45,12 +42,10 @@ while True:
 print("Продолжи заполнение анкеты!")
 
 while True:
-
     weight = input("Укажите ваш вес в кг (например 90 или 90.5) -> ").strip()
     if not fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", weight):
         print(
-            "Ошибка, вес должен быть числом"
-            "в килограммах (например 90 или 90.5)!",
+            "Ошибка, вес должен быть числом" "в килограммах (например 90 или 90.5)!",
             "Попробуйте ввести вес заново!",
             sep="\n",
         )
@@ -91,7 +86,7 @@ bmi = round(user_weight / (user_height**2), 1)
 
 # Норма воды: 30 мл на кг веса (константа в constants), мл → л
 water_ml = user_weight * c.WATER_INTAKE_NORM_KG
-water_l = round(water_ml / 1000, 2)
+water_l = round(water_ml / c.ML_PER_LITER, 2)
 
 # Выводим готовый отчет пользователю: имя, возраст, имт и норму воды
 separator = c.MAX_OVERFLOW * c.TOTAL

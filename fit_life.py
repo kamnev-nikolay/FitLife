@@ -5,6 +5,7 @@
 """
 
 from re import fullmatch
+
 import constants as c
 
 while True:
